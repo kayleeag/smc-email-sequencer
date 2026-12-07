@@ -27,6 +27,8 @@ An agentic workflow that turns a referral form into a checked Gmail draft for th
 | `Pipeline/output/live_demo_log.csv` | Every live demo run (rehearsals and Demo Day). |
 | `Final Test (SEALED)/output/agent_run_log.csv` | Our system on the 27 sealed test cases. |
 | `Final Test (SEALED)/output/b1_run_log.csv` | The one-prompt baseline (B1) on the same 27 cases. |
+| `Evaluation/SMC Final Test - Grading - <grader>.xlsx` | The four blind grading sheets (Simon, Sydney, Christina, and Taro) for the sealed test drafts. |
+| `Evaluation/SMC Synthetic Training Evaluation Workbook.xlsx` | The training-set evaluation workbook: synthetic contacts, tone calibration, and every stage's drafts. |
 
 The sealed test inputs and answer key are not included; every contact in these logs is synthetic and uses a fake `@example.test` address.
 

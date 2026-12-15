@@ -69,7 +69,7 @@ SITE_URL = "https://kayleeag.github.io/smc-email-sequencer"            # <-- CHA
 LINKS = {
     # placeholder name      (display text,              URL)
     "guest_invitation_link": ("SMC Guest Invitation", "https://forms.gle/FBwzctE75oR9zAfw9"),   # <-- CHANGE
-    "availability_link":     ("availability form",    f"{SITE_URL}/availability.html"),
+    "availability_link":     ("SMC Guest Availability", f"{SITE_URL}/availability.html"),
 }
 OFFICER_INTAKE_URL = ("https://forms.cloud.microsoft/Pages/ResponsePage.aspx?"
                       "id=W9229i_wGkSZoBYqxQYL0hF-4at0KgZOjEVmncDwWehUMjVZRlI0NEsyWVVZM1hISTlWSzdPQUhMNy4u")

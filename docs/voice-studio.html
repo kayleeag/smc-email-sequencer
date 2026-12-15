@@ -85,7 +85,7 @@ function chips(){const keys=Object.keys(D.catalog).filter(k=>!["officer_name","c
  const der=["session_name","session_title","program_short","program_part_plural","program_quarter_clause","role_the","role_it","intro_meeting_others"];
  $("#chips").innerHTML=keys.map(k=>`<button type="button" class="chip" style="background:${HL[color(k)]}" title="${esc(D.catalog[k][3])}" onclick="ins('{${k}}')">${esc(D.catalog[k][0])}</button>`).join("")
   +der.map(k=>`<button type="button" class="chip derived" title="${esc(D.derived[k])}" onclick="ins('{${k}}')">${k.replace(/_/g," ")}</button>`).join("")
-  +`<button type="button" class="chip" style="background:${HL.link}" onclick="ins('{link:guest_invitation_link}')">SMC Guest Invitation link</button><button type="button" class="chip" style="background:${HL.link}" onclick="ins('{link:availability_link}')">Availability form link</button>`}
+  +`<button type="button" class="chip" style="background:${HL.link}" onclick="ins('{link:guest_invitation_link}')">SMC Guest Invitation link</button><button type="button" class="chip" style="background:${HL.link}" onclick="ins('{link:availability_link}')">SMC Guest Availability link</button>`}
 function ins(tok){const b=$("#body"),a=b.selectionStart,e=b.selectionEnd;b.value=b.value.slice(0,a)+tok+b.value.slice(e);b.focus();b.selectionStart=b.selectionEnd=a+tok.length;pull()}
 window.ins=ins;
 function push(){const o=stageObj(),t=D.saranya.stages[S];$("#stitle").textContent=`Stage ${S} · ${t.name}`;

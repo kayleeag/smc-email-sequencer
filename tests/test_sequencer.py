@@ -34,7 +34,7 @@ class EngineTests(unittest.TestCase):
         r = engine.render("1B", self.v)
         self.assertEqual(r["status"], "DRAFT")
         self.assertTrue(r["text"].startswith("Hey Jordan,"))
-        self.assertIn("The SMC is planning to organise a day-long hackathon during February, in the winter quarter. "
+        self.assertIn("The SMC is planning to organize a day-long hackathon during February, in the winter quarter. "
                       "A case competition is part of this hackathon.", r["text"])
         self.assertIn("interest in leading this case competition workshop for us", r["text"])
         self.assertEqual(r["subject"], "Case Competition Workshop - SMC")

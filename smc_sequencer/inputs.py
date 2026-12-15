@@ -45,7 +45,7 @@ CATALOG: dict[str, tuple[str, str, str, str, str, str]] = {
     "agenda":              ("Agenda", "red", "officer_event", "Officer: one item per line", "Welcome and a quick introduction to SMC | Winning strategies for case competitions (led by you) | What judges expect | Q&A", "8"),
     "recap":               ("Post-event recap", "dark_blue", "officer_event", "Officer, after the event", "Your session gave our students a better idea of how to approach a case competition", "10"),
     "guest_invitation_link": ("SMC Guest Invitation link", "link", "code", "Inserted by code from config.LINKS", "SMC Guest Invitation", "1A-5"),
-    "availability_link":   ("Availability form link", "link", "code", "Inserted by code from config.LINKS", "availability form", "6, 8"),
+    "availability_link":   ("SMC Guest Availability link", "link", "code", "Inserted by code from config.LINKS", "SMC Guest Availability", "6, 8"),
 }
 
 # Placeholders the engine works out from the answers above (shown in grey in the demo)

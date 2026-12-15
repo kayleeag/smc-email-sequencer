@@ -53,6 +53,6 @@ SQLite file `database/smc_intake.db` (not committed; built from `schema.sql`). T
 | `agenda` | Agenda | red | Officer (event facts): Officer: one item per line | Welcome and a quick introduction to SMC | Winning strategies for case competitions (led by you) | What judges expect | Q&A | 8 |
 | `recap` | Post-event recap | dark blue | Officer (event facts): Officer, after the event | Your session gave our students a better idea of how to approach a case competition | 10 |
 | `guest_invitation_link` | SMC Guest Invitation link | link | Code (config.LINKS): Inserted by code from config.LINKS | SMC Guest Invitation | 1A-5 |
-| `availability_link` | Availability form link | link | Code (config.LINKS): Inserted by code from config.LINKS | availability form | 6, 8 |
+| `availability_link` | SMC Guest Availability link | link | Code (config.LINKS): Inserted by code from config.LINKS | SMC Guest Availability | 6, 8 |
 
 Grammar helpers worked out by the engine (not stored): `session_name`, `session_title`, `program_short`, `program_part_cap`, `program_part_plural`, `program_quarter_clause`, `role_the`, `role_it`, `role_verb`, `role_verb_base`, `intro_meeting_others`, `reason_general`, `reason_followup_cold`, `reason_followup_warm`.

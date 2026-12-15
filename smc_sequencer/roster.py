@@ -27,7 +27,7 @@ class Officer:
     voice: str = "saranya"  # which hand-typed template set their emails use
 
     def signoff(self) -> str:
-        return "\n".join([self.full_name, f"UW - {self.program}{config.CLASS_YEAR}", self.position,
+        return "\n".join([self.full_name, f"UW - {self.program} {config.CLASS_YEAR}", self.position,
                           f"{config.CLUB_NAME} ({config.CLUB_SHORT})"])
 
 

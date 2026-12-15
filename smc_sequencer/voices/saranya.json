@@ -11,10 +11,10 @@
       "greeting": "Hello",
       "paragraphs": [
         "{pleasantry}",
-        "I am {sender_first_name}, and I serve as the {sender_intro_role} of the Specialty Master’s Club (SMC) at the Foster School of Business, University of Washington. SMC is a student-led RSO (Registered Student Organisation) that brings together 6 different Specialty Masters programs through workshops, guest speaker sessions, case competitions, and networking events. Our goal is to build a connected, inclusive community where students can learn and grow beyond the classroom.",
+        "I am {sender_first_name}, and I serve as the {sender_intro_role} of the Specialty Master’s Club (SMC) at the Foster School of Business, University of Washington. SMC is a student-led RSO (Registered Student Organization) that brings together 6 different Specialty Masters programs through workshops, guest speaker sessions, case competitions, and networking events. Our goal is to build a connected, inclusive community where students can learn and grow beyond the classroom.",
         "I am reaching out to stay connected with you and to understand your {reason_general}. We would love to know how you would like to be a part of our community going forward.",
         "Your involvement can be as light or as active as works for you, from staying in touch and hearing about our events to joining them when your schedule allows.",
-        "Should you be interested, please take out some time to fill out the {link:guest_invitation_link}.",
+        "Should you be interested, please take-out some time to fill out the {link:guest_invitation_link}.",
         "Thank you."
       ]
     },
@@ -25,10 +25,10 @@
       "greeting": "Hey",
       "paragraphs": [
         "{pleasantry}",
-        "I am {sender_first_name}, and I serve as the {sender_intro_role} of the Specialty Master’s Club (SMC) at the Foster School of Business, University of Washington. SMC is a student-led RSO (Registered Student Organisation) that brings together 6 different Specialty Masters programs through workshops, guest speaker sessions, case competitions, and networking events. Our goal is to build a connected, inclusive community where students can learn and grow beyond the classroom.",
-        {"if": "event", "text": "The SMC is planning to organise {program_name} during {program_timing}{program_quarter_clause}. {program_part_cap} is part of this {program_short}. To educate prospective participants on {program_part_plural}, we are planning a {session_type} for {session_timing}. I am reaching out to know your interest in {role} for us. I am sure your experience adds great value to the {session_type} and we would love to know more about {topics}."},
+        "I am {sender_first_name}, and I serve as the {sender_intro_role} of the Specialty Master’s Club (SMC) at the Foster School of Business, University of Washington. SMC is a student-led RSO (Registered Student Organization) that brings together 6 different Specialty Masters programs through workshops, guest speaker sessions, case competitions, and networking events. Our goal is to build a connected, inclusive community where students can learn and grow beyond the classroom.",
+        {"if": "event", "text": "The SMC is planning to organize {program_name} during {program_timing}{program_quarter_clause}. {program_part_cap} is part of this {program_short}. To educate prospective participants on {program_part_plural}, we are planning a {session_type} for {session_timing}. I am reaching out to know your interest in {role} for us. I am sure your experience adds great value to the {session_type} and we would love to know more about {topics}."},
         {"if": "general", "text": "I am reaching out to stay connected with you and to understand your {reason_general}. We would love to know how you would like to be a part of our community going forward."},
-        "Should you be interested, please take out some time to fill out the {link:guest_invitation_link}.",
+        "Should you be interested, please take-out some time to fill out the {link:guest_invitation_link}.",
         {"if": "event", "text": "Please let us know if you have any questions. We are looking forward to collaborating with you for this {session_type}."},
         "Thank you."
       ]
@@ -94,7 +94,7 @@
       "greeting": "Hello",
       "paragraphs": [
         "{pleasantry}",
-        "I am reaching out to set up a short intro meeting with {intro_meeting_people}. We would like to get to know you better and talk through how the {session_type} could work. Could you please reply with a few times that work for you over the {meeting_window}, or add them to our {link:availability_link}?",
+        "I am reaching out to set up a short intro meeting with {intro_meeting_people}. We would like to get to know you better and talk through how the {session_type} could work. Could you please reply with a few times that work for you over the {meeting_window}, or add them to our {link:availability_link} form?",
         "We are glad to confirm that you are interested in {role_the}, and we are really looking forward to moving ahead with you.",
         "Thank you."
       ]
@@ -115,7 +115,7 @@
       "greeting": "Hello",
       "paragraphs": [
         "{pleasantry}",
-        "To lock in the {session_type}, please fill out this {link:availability_link} so we can confirm a time that works for you.",
+        "To lock in the {session_type}, please fill out our {link:availability_link} form so we can confirm a time that works for you.",
         "Here are the details we have so far:\nEvent: {event_title}\nDate: {event_date}\nTime: {event_time}\nLocation: {event_location}",
         "Here is the agenda we have in mind. Please let us know if you would like to change anything:\n{agenda}",
         "I have also attached the promo graphic for the {session_type}. Please let us know if anything needs to be changed, such as your name or title, before we start promoting it.",

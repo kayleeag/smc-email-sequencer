@@ -42,7 +42,7 @@ _ROWS = [
     ("Emerson Liu", "Emerson", "MSIS", "Function Lead, AI & Tech", "Function Lead for AI & Tech", "AI & Tech", "emerson.liu", "saranya"),
     ("Oyunkhand Enkhbayasgalan", "Oyunkhand", "MSBA", "Function Lead, AI & Tech", "Function Lead for AI & Tech", "AI & Tech", "oyunkhand.enkhbayasgalan", "saranya"),
     ("Divya Rawal", "Divya", "MSIS", "Function Lead, Alumni", "Function Lead for Alumni", "Alumni", "divya.rawal", "saranya"),
-    ("Angela (Pin-Cheng) Tsao", "Angela", "MSIS", "Function Lead, Case Competitions & Career", "Function Lead for Case Competitions & Career", "Case Competitions & Career", "angela.tsao", "saranya"),
+    ("Angela (Pin-Cheng) Tsao", "Angela", "MSBA", "Function Lead, Case Competitions & Career", "Function Lead for Case Competitions & Career", "Case Competitions & Career", "angela.tsao", "saranya"),
     ("Raeann Liu", "Raeann", "MSCM", "Function Lead, Case Competitions & Career", "Function Lead for Case Competitions & Career", "Case Competitions & Career", "raeann.liu", "saranya"),
     ("Elena Quan", "Elena", "MSBA", "Function Lead, Operations", "Function Lead for Operations", "Operations", "elena.quan", "saranya"),
     ("Alyssa Wang", "Alyssa", "MSBA", "Function Lead, Operations", "Function Lead for Operations", "Operations", "alyssa.wang", "saranya"),

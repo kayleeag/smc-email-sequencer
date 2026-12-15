@@ -41,7 +41,7 @@ GMAIL_DRAFTS_FOLDER = "[Gmail]/Drafts"                                 # found a
 # (portal.azure.com > App registrations), allow "public client flows", and add the delegated
 # permission Mail.ReadWrite. Paste its Application (client) ID below. No client secret is needed:
 # the officer signs in once in the browser with a device code.
-OUTLOOK_ACCOUNT = "smc@uw.edu"                                         # <-- CHANGE: SMC's Microsoft 365 sign-in
+OUTLOOK_ACCOUNT = "smcommittee@uw.edu"                                       # <-- CHANGE: SMC's Microsoft 365 sign-in
 OUTLOOK_CLIENT_ID = os.environ.get("SMC_OUTLOOK_CLIENT_ID", "")         # <-- CHANGE: app registration client ID
 OUTLOOK_TENANT = "organizations"                                       # <-- CHANGE: tenant ID or domain if required
 OUTLOOK_SCOPES = ["Mail.ReadWrite"]                                    # read/write drafts; deliberately NOT Mail.Send

@@ -1,6 +1,6 @@
 """SMC officer roster (from `Committee List for Email Signoff`) and CC/BCC routing.
 
-The routing rules themselves are the frozen ones in Pipeline/stage_logic.py; this module only
+The routing rules themselves are the frozen ones in ml_project/pipeline/stage_logic.py; this module only
 adds each officer's signoff details and which hand-typed voice their emails use.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from . import config
 
-sys.path.insert(0, str(config.ROOT / "Pipeline"))
+sys.path.insert(0, str(config.ROOT / "ml_project" / "pipeline"))
 import stage_logic as sl  # noqa: E402  (frozen ML-project file, imported unchanged)
 
 

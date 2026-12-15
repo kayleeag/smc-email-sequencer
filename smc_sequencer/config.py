@@ -87,5 +87,5 @@ FAKE_DOMAIN = "example.test"
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = Path(os.environ.get("SMC_DB", ROOT / "database" / "smc_intake.db"))
-TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
+VOICE_DIR = Path(__file__).resolve().parent / "voices"
 OUTPUT_DIR = ROOT / "output"

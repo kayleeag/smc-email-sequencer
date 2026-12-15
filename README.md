@@ -71,17 +71,19 @@ Open `smc_sequencer/config.py` and change only the lines marked `# <-- CHANGE`.
 | Path | What it is |
 |---|---|
 | `smc_sequencer/config.py` | Every account-specific setting, marked `# <-- CHANGE` |
-| `smc_sequencer/templates/saranya.json` | Saranya's 14 hand-typed stages; `{placeholders}` are her highlighted inputs |
-| `smc_sequencer/templates/kaylee.json` | Kaylee's voice: empty until she finishes her hand-typed drafts in the Voice Studio |
+| `smc_sequencer/voices/saranya.json` | Saranya's 14 hand-typed stages; `{placeholders}` are her highlighted inputs |
+| `smc_sequencer/voices/kaylee.json` | Kaylee's voice: empty until she finishes her hand-typed drafts in the Voice Studio |
 | `smc_sequencer/inputs.py` | The input catalog: color, form question, example and stages for every input |
 | `smc_sequencer/engine.py` | Template + inputs → draft (text, HTML, color-annotated), or HOLD |
 | `smc_sequencer/guard.py` | Holds answers that contain links, emails, money, instructions or hidden characters |
 | `smc_sequencer/db.py`, `database/schema.sql` | SQLite intake database and Microsoft Forms import ([data dictionary](database/DATA_DICTIONARY.md)) |
-| `smc_sequencer/drafts.py` | Gmail (IMAP) and Outlook (Graph) draft savers. No sending code. |
-| `smc_sequencer/sequence.py` | Next stage, using the frozen rules in `Pipeline/stage_logic.py` |
+| `smc_sequencer/drafts.py` | Draft savers: Gmail (IMAP), Outlook (Graph) or `.eml` files. No sending code. |
+| `smc_sequencer/demo.py`, `journey.html` | Builds the Guest Journey demo page |
+| `smc_sequencer/stages.py` | Next stage, using the frozen rules in `ml_project/pipeline/stage_logic.py` |
 | `docs/` | The Officer Portal website (GitHub Pages): intake, guest survey, Voice Studio, demo |
 | `examples/` | Synthetic Microsoft Forms exports for the demo |
-| `Pipeline/`, `Final Test (SEALED)/`, `Evaluation/` | The frozen ML final project (v1), unchanged |
+| `tests/` | Self-tests (`python -m smc_sequencer check`) |
+| `ml_project/` | The frozen ML final project (v1): pipeline, sealed-test results, grading sheets ([details](ml_project/README.md)) |
 
 ## ML final project: evaluation (v1, frozen)
 

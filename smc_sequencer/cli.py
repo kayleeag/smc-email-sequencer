@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import config, db, demo, engine, sequence
+from . import config, db, demo, engine, stages
 
 
 def _con(args):
@@ -30,7 +30,7 @@ def cmd_contacts(args):
         print(f"HOLD intake row {h['id']}: {h['reason']}")
     for c in db.contacts(con):
         row = {**dict(c), **db.inputs_for(con, c["id"])}
-        act = sequence.next_action(row)
+        act = stages.next_action(row)
         print(f"#{c['id']:<3} {c['full_name']:<24} {c['email']:<32} {c['track']:<5} via {c['referrer']:<22} next: {act}")
 
 
@@ -57,7 +57,7 @@ def cmd_draft(args):
     v = db.inputs_for(con, args.id)
     stage = args.stage
     if not stage:
-        act = sequence.next_action({**dict(row), **v})
+        act = stages.next_action({**dict(row), **v})
         if act.kind != "DRAFT":
             print(f"Nothing to draft now: {act}")
             return 1
@@ -95,9 +95,9 @@ def cmd_event(args):
 
 def cmd_example(args):
     con = _con(args)
-    for line in db.import_intake(con, config.ROOT / "examples" / "demo_officer_intake.csv"):
+    for line in db.import_intake(con, config.ROOT / "examples" / "officer_intake.csv"):
         print("intake ", line)
-    for line in db.import_survey(con, config.ROOT / "examples" / "demo_guest_survey.csv"):
+    for line in db.import_survey(con, config.ROOT / "examples" / "guest_survey.csv"):
         print("survey ", line)
     jid = con.execute("SELECT id FROM contacts WHERE email='jordan.rivera@example.test'").fetchone()["id"]
     db.set_event(con, jid, intro_meeting_people="you, Kaylee and me", meeting_window="next week",

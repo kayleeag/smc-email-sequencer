@@ -1,4 +1,4 @@
-"""Which stage is next for a contact: the frozen rules from the ML project (Pipeline/stage_logic.py).
+"""Which stage is next for a contact: the frozen rules from the ML project (ml_project/pipeline/stage_logic.py).
 
 The new intake no longer asks for job title or organization, so those two fields of the frozen
 `Contact` are filled with "not collected" to pass its input gate; every other rule is unchanged.

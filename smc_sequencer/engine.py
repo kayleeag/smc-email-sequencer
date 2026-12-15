@@ -23,12 +23,12 @@ ARTICLE = re.compile(r"^(a|an|the)\s+", re.I)
 
 @lru_cache(maxsize=None)
 def load_voice(voice: str) -> dict:
-    path = config.TEMPLATE_DIR / f"{voice}.json"
+    path = config.VOICE_DIR / f"{voice}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"stages": {}}
 
 
 def voices() -> list[str]:
-    return sorted(p.stem for p in config.TEMPLATE_DIR.glob("*.json"))
+    return sorted(p.stem for p in config.VOICE_DIR.glob("*.json"))
 
 
 def stage_template(stage: str, voice: str) -> tuple[dict, str]:
@@ -91,9 +91,9 @@ def _missing(stage: str, v: dict, is_event: bool) -> list[str]:
 def render(stage: str, v: dict, voice: str | None = None) -> dict:
     """Return {status, subject, text, html, annotated, missing, voice_used, ...} for one stage."""
     officer = roster.officer(v.get("officer_name", ""))
-    if not voice and officer:   # an officer's own file (templates/<first name>.json) wins once it exists
+    if not voice and officer:   # an officer's own file (voices/<first name>.json) wins once it exists
         own = officer.first_name.lower()
-        voice = own if (config.TEMPLATE_DIR / f"{own}.json").exists() else officer.voice
+        voice = own if (config.VOICE_DIR / f"{own}.json").exists() else officer.voice
     voice = voice or "saranya"
     is_event = v.get("invite_type", "").lower().startswith("a specific")
     out = {"stage": stage, "voice_requested": voice}

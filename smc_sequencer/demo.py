@@ -73,4 +73,4 @@ def write(con, path) -> str:
     return str(path)
 
 
-PAGE = (config.ROOT / "smc_sequencer" / "demo_page.html").read_text(encoding="utf-8")
+PAGE = (config.ROOT / "smc_sequencer" / "journey.html").read_text(encoding="utf-8")

@@ -123,6 +123,7 @@ def add_intake(con, answers: dict, raw: dict | None = None) -> tuple[int | None,
                                 ("no contact name", a.get("contact_full_name")),
                                 ("no valid contact email", re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", a.get("contact_email", "")))] if not ok]
     if problems:
+        problems[0] = problems[0][0].upper() + problems[0][1:]
         con.execute("INSERT INTO intake_holds (reason, raw_json) VALUES (?,?)",
                     ("; ".join(problems), json.dumps(raw or answers, default=str, ensure_ascii=False)))
         con.commit()

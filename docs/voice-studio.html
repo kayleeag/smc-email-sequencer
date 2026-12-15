@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voice Studio · SMC Officer Portal</title><link rel="stylesheet" href="assets/site.css"></head><body>
 <div class="top"><div class="in"><a class="brand" href="index.html"><div class="mark">SMC</div><div><b>Specialty Master’s Club</b><span>Officer Portal · University of Washington Foster</span></div></a><nav class="nav"><a href="index.html" class="">Officer Portal</a><a href="intake.html" class="">Invite a Guest</a><a href="voice-studio.html" class="on">Voice Studio</a><a href="demo.html" class="">Guest Journey</a><a href="availability.html" class="">Guest Survey</a></nav></div></div>
-<section class="hero"><div class="in"><div class="kicker">Officers · Your voice</div><h1>Voice Studio</h1>
-<p>Hand-type each stage once, the way Saranya did in her drafts. Insert a colored input wherever the email should change from guest to guest. When you’re done, download your file and add it to the code; any stage you skip keeps using Saranya’s wording.</p></div></section>
+<section class="hero"><div class="in"><div class="kicker">For officers · your own voice</div><h1>Voice Studio</h1>
+<p>Type each stage in your own words, the same way Saranya typed hers. Use the colored buttons wherever the email changes from guest to guest. Any stage you leave empty keeps Saranya’s wording.</p></div></section>
 <style>
 .vs{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
 .stagelist{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
@@ -59,7 +59,7 @@ details.saranya summary{cursor:pointer;font-weight:600;color:var(--purple)}
 <script src="assets/voice-data.js"></script>
 <script>
 const D=window.SMC_VOICE_DATA,$=s=>document.querySelector(s);
-const OFFICERS=["kaylee","saranya","akshaya","savleen","vy","youness","emerson","oyunkhand","divya","angela","raeann","elena","alyssa"];
+const OFFICERS=["kaylee","saranya"];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const HL={purple:"#B4A7D6",blue:"#c9d3ff",light_yellow:"#FFE599",orange:"#FFCC80",pink:"#EAD1DC",light_blue:"#cfe2f3",red:"#f4cccc",green:"#B6D7A8",dark_blue:"#9fc5e8",link:"#d7f0dd",derived:"#eceff1"};
 let who="kaylee",S="1A",V={},tStart=null,tAcc=0,tick=null;

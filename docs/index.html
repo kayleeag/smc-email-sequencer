@@ -4,22 +4,22 @@
 <div class="top"><div class="in"><a class="brand" href="index.html"><div class="mark">SMC</div><div><b>Specialty Master’s Club</b><span>Officer Portal · University of Washington Foster</span></div></a><nav class="nav"><a href="index.html" class="on">Officer Portal</a><a href="intake.html" class="">Invite a Guest</a><a href="voice-studio.html" class="">Voice Studio</a><a href="demo.html" class="">Guest Journey</a><a href="availability.html" class="">Guest Survey</a></nav></div></div>
 
 <section class="hero"><div class="in"><div class="kicker">Officer Portal</div>
-<h1>Invite a professional in three minutes. The emails come back in your own voice.</h1>
-<p>Tell us who to invite. Your answers fill in the emails officers hand-typed, every draft lands in SMC’s Outlook for review, and nothing is ever sent without a person pressing Send.</p></div></section>
+<h1>SMC Email Sequencer</h1>
+<p>I built this so SMC officers can invite professionals without hand-typing every email. You fill in one short form about the guest, and the sequencer drafts each email in the wording our officers typed by hand. Every draft waits in SMC’s mailbox until one of us reads it and sends it. – Kaylee</p></div></section>
 <div class="wrap">
 <div class="grid">
 <div class="card"><span class="tag">Officers</span><h3>Invite a guest</h3><p>The Officer Intake form: who they are, warm or cold, and what you’re inviting them to. About 3 minutes.</p><a class="btn" href="intake.html">Open the intake form</a></div>
-<div class="card"><span class="tag">Officers</span><h3>Add your own voice</h3><p>Hand-type each stage once, the way Saranya did. Your emails then sound like you, not like a template.</p><a class="btn ghost" href="voice-studio.html">Open Voice Studio</a></div>
+<div class="card"><span class="tag">Officers</span><h3>Add your own voice</h3><p>Type each stage once in your own words, the way Saranya did, so your emails sound like you.</p><a class="btn ghost" href="voice-studio.html">Open Voice Studio</a></div>
 <div class="card"><span class="tag">Guests</span><h3>Guest availability survey</h3><p>The page guests reach from the link in Stage 6 and Stage 8 emails, to share times and logistics.</p><a class="btn ghost" href="availability.html">View the guest page</a></div>
-<div class="card"><span class="tag">Demo</span><h3>Follow one guest’s journey</h3><p>See every stage of the sequence for a sample guest, with each form answer colored where it lands in the email.</p><a class="btn gold" href="demo.html">Open the demo</a></div>
+<div class="card"><span class="tag">Demo</span><h3>Follow one guest’s journey</h3><p>The walkthrough from our class demo: one made-up guest, every stage, each form answer colored where it lands.</p><a class="btn gold" href="demo.html">Open the demo</a></div>
 </div>
-<h2 class="sec">How it works</h2>
+<h2 class="sec">How a referral becomes a draft</h2>
 <div class="steps">
 <div class="step"><b>Officer intake</b>A Microsoft Form on SMC’s account: up to 13 questions, all taken from Saranya’s highlighted inputs.</div>
 <div class="step"><b>Intake database</b>Each answer is stored once (SQLite), the contact’s name is split, and their first name is used in every email.</div>
 <div class="step"><b>Next stage</b>The rules from our ML project decide: draft, wait, hold for a person, or stop.</div>
 <div class="step"><b>Hand-typed template</b>The officer’s own voice for that stage, filled only with form answers. Unsafe answers are held, not copied.</div>
-<div class="step"><b>Draft in Outlook</b>Saved to SMC’s Drafts with CC and BCC set from the roster. An officer reviews it and presses Send.</div>
+<div class="step"><b>Draft in Outlook</b>Saved to SMC’s Drafts with CC and BCC set and the To line left blank. An officer reviews it, adds the guest’s email and sends it.</div>
 </div>
 <p class="note" style="margin-top:18px">Code: <a href="https://github.com/kayleeag/smc-email-sequencer">github.com/kayleeag/smc-email-sequencer</a></p>
 </div><footer>Specialty Master’s Club (SMC) · Foster School of Business, University of Washington · Every email is saved as a draft and reviewed by an officer. Nothing is sent automatically.</footer></body></html>

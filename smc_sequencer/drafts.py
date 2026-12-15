@@ -42,7 +42,8 @@ def safety_check(d: dict):
 def build_mime(d: dict, from_addr: str) -> bytes:
     msg = EmailMessage()
     msg["From"] = from_addr
-    msg["To"] = d["to"]
+    if d.get("to"):
+        msg["To"] = d["to"]
     if d.get("cc"):
         msg["Cc"] = d["cc"]
     if d.get("bcc") and d["bcc"] != "ROUTING HOLD":
@@ -137,6 +138,25 @@ class OutlookDrafts:
             return "outlook:" + json.load(r)["id"]
 
 
+# --------------------------------------------------------------------------- .eml files (no permissions needed)
+class EmlDrafts:
+    """Fallback when no mailbox connection is allowed: writes an unsent .eml file per draft.
+    Double-click it and Outlook (or Apple Mail) opens it as a new, editable message;
+    press Ctrl+S to keep it in Drafts. Nothing is uploaded anywhere."""
+    name = "eml"
+
+    def __init__(self):
+        self.folder = config.OUTPUT_DIR / "drafts"
+        self.folder.mkdir(parents=True, exist_ok=True)
+
+    def save(self, d: dict) -> str:
+        safety_check(d)
+        raw = b"X-Unsent: 1\r\n" + build_mime(d, config.OUTLOOK_ACCOUNT)
+        path = self.folder / f"contact{d.get('contact_id')}-stage{d.get('stage')}.eml"
+        path.write_bytes(raw)
+        return f"eml:{path}"
+
+
 def backend(name: str | None = None):
     name = name or config.DRAFT_BACKEND
-    return {"gmail": GmailDrafts, "outlook": OutlookDrafts}[name]()
+    return {"gmail": GmailDrafts, "outlook": OutlookDrafts, "eml": EmlDrafts}[name]()

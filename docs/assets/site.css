@@ -1,8 +1,9 @@
-/* SMC Officer Portal - shared styles (UW purple and gold) */
-:root{--purple:#4B2E83;--purple-d:#32006E;--gold:#B7A57A;--gold-l:#EFEAD9;--ink:#1d1b22;--muted:#6b6577;--line:#e4e0ea;--bg:#f7f5fa;--ok:#1A7F37}
+/* SMC Officer Portal - same look as the class Demo Day site */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Lato:wght@400;700&display=swap");
+:root{--purple:#4b2e83;--purple-d:#4b2e83;--pastel:#e9e3f5;--gold:#4b2e83;--gold-l:#e9e3f5;--ink:#111;--muted:#4a4a4a;--line:#e6dfee;--bg:#faf7fc;--ok:#2e7d4f}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font:16px/1.55 "Segoe UI",Aptos,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+body{font:16px/1.55 Lato,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--purple)}
 .top{background:var(--purple-d);color:#fff}
 .top .in{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px}
@@ -39,3 +40,23 @@ h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--
 .sw{width:12px;height:12px;border-radius:3px;flex:none;margin-top:4px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:30px}
 @media(max-width:860px){.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}}
+
+/* class-demo look */
+h1,h2,h3,.btn,.brand b,.nav a,.tag,.kicker,h2.sec{font-family:Poppins,system-ui,sans-serif}
+.top{background:var(--pastel);color:var(--ink)}
+.brand{color:var(--ink)}.brand span{color:var(--muted)}
+.mark{background:var(--purple);color:#fff;border-radius:12px;font-family:Poppins,sans-serif}
+.nav a{color:var(--purple);border:2px solid transparent;border-radius:999px}
+.nav a:hover{background:#fff;color:var(--purple)}
+.nav a.on{background:#fff;border-color:var(--purple);color:var(--purple)}
+.hero{background:none;color:var(--ink);border-bottom:0}
+.hero .in{padding:34px 28px 6px}
+.hero h1{font-size:32px}
+.hero p{color:var(--muted);font-size:18px}
+.kicker{color:var(--purple);letter-spacing:.04em;text-transform:none;font-size:15px;font-weight:700}
+.card{border:2px solid var(--line);border-radius:22px}
+.step{border:2px solid var(--line);border-radius:18px}
+.step:before{background:var(--purple);color:#fff}
+.btn{border-radius:14px}
+.btn.gold{background:var(--pastel);color:var(--purple)}
+.formframe{border:2px solid var(--line);border-radius:22px}

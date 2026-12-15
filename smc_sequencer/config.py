@@ -23,6 +23,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 # "gmail"   -> the demo inbox (public GitHub demo, class demo)
 # "outlook" -> SMC's real Outlook mailbox (Microsoft 365), used by the officers
+# "eml"     -> no mailbox connection at all: one .eml file per draft that opens in Outlook
 DRAFT_BACKEND = os.environ.get("SMC_DRAFT_BACKEND", "gmail")          # <-- CHANGE: "gmail" or "outlook"
 
 # --- Gmail (demo) ---------------------------------------------------------
@@ -70,6 +71,11 @@ GUEST_SURVEY_URL = ("https://forms.cloud.microsoft/Pages/ResponsePage.aspx?"
 CLUB_NAME = "Specialty Master’s Club"     # never "Committee"
 CLUB_SHORT = "SMC"
 CLASS_YEAR = "’27"                         # <-- CHANGE each year (signoff line "UW - MSBA’27")
+
+# Guardrail: drafts are saved with an EMPTY To line, so nobody (the referring officer or anyone
+# else with access to the mailbox) can send a draft before it has been reviewed. The reviewer
+# pastes the guest's email (they typed it into the intake form) into To when the draft is ready.
+LEAVE_TO_BLANK = True                                                  # <-- CHANGE only with SMC approval
 
 # Safety: in demo mode every To/CC/BCC address must end with this reserved domain,
 # so nothing can reach a real inbox even if Send is pressed by mistake.

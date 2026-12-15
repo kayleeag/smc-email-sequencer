@@ -51,6 +51,7 @@ def cmd_draft(args):
     if args.backend:
         config.DRAFT_BACKEND = args.backend
         config.DEMO_MODE = args.backend == "gmail"
+        config.DRAFT_BACKEND = args.backend
     con = _con(args)
     row = con.execute("SELECT * FROM contacts WHERE id=?", (args.id,)).fetchone()
     v = db.inputs_for(con, args.id)
@@ -70,9 +71,9 @@ def cmd_draft(args):
         return 1
     from . import roster
     rt = roster.route(row["email"], row["referrer"], " ".join(map(str, v.values())))
-    d = {**r, "to": row["email"], "cc": rt["cc"], "bcc": "" if rt["bcc"] in ("", []) else rt["bcc"], "contact_id": args.id}
-    print(f"Stage {stage} for {row['full_name']}\nTo: {d['to']}\nCC: {d['cc']}\nBCC: {d['bcc']}\nSubject: {d['subject']}\n")
-    target = config.GMAIL_ADDRESS if config.DRAFT_BACKEND == "gmail" else f"Outlook ({config.OUTLOOK_ACCOUNT})"
+    d = {**r, "to": "" if config.LEAVE_TO_BLANK else row["email"], "cc": rt["cc"], "bcc": "" if rt["bcc"] in ("", []) else rt["bcc"], "contact_id": args.id}
+    print(f"Stage {stage} for {row['full_name']}\nTo: {d['to'] or '(left blank on purpose; add ' + row['email'] + ' after review)'}\nCC: {d['cc']}\nBCC: {d['bcc']}\nSubject: {d['subject']}\n")
+    target = {"gmail": config.GMAIL_ADDRESS, "outlook": f"Outlook ({config.OUTLOOK_ACCOUNT})", "eml": "an .eml file in output/drafts"}[config.DRAFT_BACKEND]
     if not args.yes and input(f"Save this as a DRAFT in {target}? Nothing will be sent. [y/N] ").strip().lower() != "y":
         print("Not saved.")
         return 1
@@ -82,7 +83,7 @@ def cmd_draft(args):
                 " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (args.id, stage, "SAVED", r["voice_used"], d["subject"], d["text"], d["html"],
                                                      d["to"], d["cc"], d["bcc"], config.DRAFT_BACKEND, ref))
     con.commit()
-    print(f"Saved as a draft ({ref}). Open it, review it, and press Send yourself.")
+    print(f"Saved as a draft ({ref}). Review it, paste {row['email']} into To, then press Send yourself.")
 
 
 def cmd_event(args):
@@ -134,7 +135,7 @@ def main(argv=None):
     sub.add_parser("contacts")
     p = sub.add_parser("preview"); p.add_argument("id", type=int); p.add_argument("stage"); p.add_argument("--voice")
     p = sub.add_parser("draft"); p.add_argument("id", type=int); p.add_argument("stage", nargs="?")
-    p.add_argument("--voice"); p.add_argument("--backend", choices=["gmail", "outlook"]); p.add_argument("--yes", action="store_true")
+    p.add_argument("--voice"); p.add_argument("--backend", choices=["gmail", "outlook", "eml"]); p.add_argument("--yes", action="store_true")
     p = sub.add_parser("demo"); p.add_argument("--publish", action="store_true")
     sub.add_parser("example"); sub.add_parser("check")
     args = ap.parse_args(argv)

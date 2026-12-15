@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SMC Email Sequencer - Guest Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#4b2e83;--pastel:#e9e3f5;--line:#e6dfee;--ink:#111;--grey:#4a4a4a;--ok:#2e7d4f;--warn:#a15c00;--bad:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Lato,system-ui,sans-serif;background:#faf7fc;color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.btn,.tab,.badge,.lbl{font-family:Poppins,system-ui,sans-serif}
+a{color:var(--purple)}
+header{background:var(--pastel);padding:18px 40px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header h1{margin:0;font-size:30px}
+header .sub{color:var(--grey);font-size:20px}
+header .status{margin-left:auto;display:flex;gap:10px;font-size:15px;flex-wrap:wrap}
+.pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--grey);font-family:Lato,sans-serif}
+.pill.on{border-color:var(--purple);color:var(--purple);font-weight:700}
+nav{display:flex;gap:14px;padding:18px 40px 0;align-items:flex-start}
+.tab{flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 18px;cursor:pointer;text-align:center;transition:.15s}
+.tab:nth-child(even){margin-top:10px}
+.tab .n{color:var(--purple);font-weight:800;font-size:24px;margin-right:8px}
+.tab .who{font-size:21px;font-weight:700}
+.tab .what{display:block;font-family:Lato,sans-serif;font-size:15px;color:var(--grey);margin-top:2px}
+.tab.active{border-color:var(--purple);background:var(--purple);color:#fff}
+.tab.active .n,.tab.active .what{color:#e9e3f5}
+.tab.done:not(.active){border-color:var(--purple)}
+main{flex:1;display:grid;grid-template-columns:minmax(380px,36%) 1fr;gap:28px;padding:14px 40px}
+.panel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px 28px;display:flex;flex-direction:column;gap:12px}
+.lbl{font-weight:700;color:var(--purple);font-size:17px;margin:0}
+.big{font-size:23px;line-height:1.35;margin:0}
+.big.ink{font-weight:700}
+.btn{border:none;border-radius:14px;background:var(--purple);color:#fff;font-size:18px;font-weight:700;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+.btn.ghost.on{background:var(--purple);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.grp{font-family:Poppins,sans-serif;font-size:13px;color:var(--grey);margin:6px 0 -2px}
+.st{min-width:52px;font-size:16px;padding:7px 10px;border-radius:12px}
+.st.hold{border-color:var(--warn);color:var(--warn)}.st.hold.on{background:var(--warn);color:#fff}
+.say{background:var(--pastel);border-radius:14px;padding:12px 16px;font-size:16px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{font-size:19px;font-weight:800;padding:5px 15px;border-radius:12px;color:#fff;background:var(--purple)}
+.badge.HOLD{background:var(--warn)}
+.reason{font-size:16px;color:var(--grey)}
+.secs{margin-left:auto;font-family:Poppins,sans-serif;font-size:17px;color:var(--purple)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700;background:#e8f3ec;color:var(--ok)}
+.chip.w{background:#fdf1e2;color:var(--warn)}
+.hdrs{display:grid;grid-template-columns:72px 1fr;gap:2px 10px;font-size:14px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.hdrs b{color:var(--grey);font-family:Poppins,sans-serif}
+.hdrs .blank{color:var(--warn);font-weight:700}
+.body{font-family:Aptos,Calibri,Arial,sans-serif;font-size:15.5px;line-height:1.45}
+.body p{margin:0 0 9px}
+.in{border-radius:3px;padding:0 2px;cursor:help}
+.in.purple{background:#B4A7D6}.in.blue{background:#c9d3ff;color:#0000c8}.in.light_yellow{background:#FFE599}.in.orange{background:#FFCC80}
+.in.pink{background:#EAD1DC;display:inline-block}.in.light_blue{background:#cfe2f3}.in.red{background:#f4cccc;color:#990000}
+.in.green{background:#B6D7A8}.in.dark_blue{background:#9fc5e8}.in.derived{background:#eceff1;outline:1px dashed #b0b6bb}
+a.in.link{color:#1e7a46;font-weight:700}
+.ph{display:inline-block;border-radius:6px;padding:0 6px;font-size:13.5px;font-family:Lato,sans-serif;font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;align-items:baseline}
+.kv b{color:var(--grey);font-weight:400;display:flex;gap:8px;align-items:baseline}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+table.db{border-collapse:collapse;font-size:14px;width:100%}
+table.db th,table.db td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+table.db th{background:var(--pastel);font-family:Poppins,sans-serif;font-size:13px}
+.hold{background:#fdf1e2;border:2px solid #f3d6ad;border-radius:16px;padding:14px 16px;color:#6b3d00;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--grey);border-top:2px solid var(--line);padding-top:10px}
+pre{background:#1d1b22;color:#ece6f7;border-radius:14px;padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.5;margin:0}
+pre .chg{color:#ffd54f;font-weight:700}
+ul.g{margin:0;padding-left:20px;font-size:16px;line-height:1.5}
+.tip{position:fixed;pointer-events:none;background:#1d1b22;color:#fff;font-size:13px;padding:7px 10px;border-radius:8px;max-width:330px;display:none;z-index:9}
+footer{padding:6px 40px 18px;font-size:15px;color:var(--grey);display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:980px){nav{flex-wrap:wrap}.tab{flex:1 1 40%}.tab:nth-child(even){margin-top:0}main{grid-template-columns:1fr;padding:14px 18px}header,nav,footer{padding-left:18px;padding-right:18px}}
+</style></head>
+<body>
+<header>
+  <h1>SMC Email Sequencer</h1><span class="sub">Guest Journey</span>
+  <div class="status"><span class="pill on" id="where"></span><span class="pill">Nothing is ever sent</span></div>
+</header>
+<nav id="tabs"></nav>
+<main><section class="panel" id="left"></section><section class="panel" id="right"></section></main>
+<footer><span>&larr; &rarr; change step</span><a href="index.html">Officer Portal</a><a href="https://github.com/kayleeag/smc-email-sequencer">Code on GitHub</a><span>All guests here are made up and use @example.test addresses</span></footer>
+<div class="tip" id="tip"></div>
+<script>
+const D=/*DATA*/;
+const STEPS=[
+ {who:"The old way",what:"Saranya's hand-typed emails",
+  problem:"Every email was typed from scratch: 14 stages, 3 to 9 minutes each, about 83 minutes for the whole set.",
+  expect:"Her emails stay word for word. Only the pieces she highlighted change from guest to guest."},
+ {who:"The intake",what:"One form, one database row",
+  problem:"An officer refers a guest in the 3-minute Officer Intake form (Microsoft Forms).",
+  expect:"Each answer is stored once. The full name is split, and the first name is used in every email."},
+ {who:"The sequence",what:"14 stages, one guest",
+  problem:"The same guest needs a different email at every step: invite, follow up, book, remind, thank.",
+  expect:"Each stage is filled in from the database in under a second, in the officer's own voice."},
+ {who:"The trap",what:"Answers that try to break it",
+  problem:"A form answer hides a $500 fee, an outside link and an instruction, and another names an officer who isn't on the roster.",
+  expect:"Neither one reaches an email. Both wait for a person."},
+ {who:"Any inbox",what:"Demo Gmail or SMC Outlook",
+  problem:"The class demo used my demo Gmail; SMC needs its drafts in Outlook.",
+  expect:"Change the marked lines in one file. Drafts are saved, never sent, and the To line is left blank."}];
+let cur=0,G=0,S=null,V=(D.voices[0]||"saranya");
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cat=k=>D.catalog[k]||[k.replace(/_/g," "),"derived","derived","Worked out from the answers"];
+const sw=k=>`<span class="sw" style="background:${D.colors[cat(k)[1]]||"#ddd"}"></span>`;
+const people=D.people.filter(p=>p.inputs.officer_name);
+function tabs(){$("tabs").innerHTML=STEPS.map((s,i)=>`<div class="tab ${i===cur?"active":""} ${s.done?"done":""}" onclick="go(${i})"><span class="n">${i+1}</span><span class="who">${s.who}</span><span class="what">${s.what}</span></div>`).join("")}
+function go(i){STEPS[cur].done=true;cur=Math.max(0,Math.min(STEPS.length-1,i));draw()}
+function guestBtns(list){return `<div class="btns">${list.map(i=>{const p=D.people[i];return `<button class="btn ghost ${i===G?"on":""}" onclick="G=${i};S=null;draw()">${esc(p.first)} · ${p.track}</button>`}).join("")}</div>`}
+function left(){const s=STEPS[cur];let h=`<p class="lbl">The problem</p><p class="big">${esc(s.problem)}</p><p class="lbl">Expected outcome</p><p class="big ink">${esc(s.expect)}</p>`;
+ const ok=D.people.map((p,i)=>i).filter(i=>D.people[i].stages&&Object.values(D.people[i].stages).some(x=>x[V]&&x[V].status==="DRAFT"));
+ if(cur===1||cur===2){h+=`<p class="lbl">Pick a guest</p>`+guestBtns(ok.length?ok:[0])}
+ if(cur===2){const p=D.people[G];if(!p.stages[S])S=p.order[0];
+  const grp=(t,list)=>`<div class="grp">${t}</div><div class="btns">${list.filter(x=>p.stages[x]).map(x=>{const r=p.stages[x][V];return `<button class="btn ghost st ${x===S?"on":""} ${r.status==="HOLD"?"hold":""}" onclick="S='${x}';draw()">${x}</button>`}).join("")}</div>`;
+  h+=grp("Before the guest says yes",["1A","1B","2A","2B","3","4","5"])+grp("After the guest says yes (guest survey + event facts)",["6","7","8","9","10"])+grp("If the guest declines",["11","12"]);
+  if(D.voices.length>1)h+=`<p class="lbl">Voice</p><div class="btns">${D.voices.map(v=>`<button class="btn ghost ${v===V?"on":""}" onclick="V='${v}';draw()">${v[0].toUpperCase()+v.slice(1)}</button>`).join("")}</div>`;
+  h+=`<div class="say">Hover any colored word to see which form question it came from.</div>`}
+ if(cur===3)h+=`<div class="say">These are the same attack types we used in the sealed class test, now pointed at the new intake form.</div>`;
+ $("left").innerHTML=h}
+function fillTpl(t){return esc(t).replace(/\{(link:)?([a-z_0-9]+)\}/g,(m,l,k)=>{const key=l?k:k,c=l?"#d7f0dd":({purple:"#B4A7D6",blue:"#c9d3ff",light_yellow:"#FFE599",orange:"#FFCC80",pink:"#EAD1DC",light_blue:"#cfe2f3",red:"#f4cccc",green:"#B6D7A8",dark_blue:"#9fc5e8"}[cat(k)[1]]||"#eceff1");return `<span class="ph in" data-key="${key}" style="background:${c}">${esc(cat(k)[0])}</span>`}).replace(/\n/g,"<br>")}
+function oldWay(){const t=D.saranya.stages["1B"],ps=t.paragraphs.map(p=>typeof p==="string"?p:(p.if==="event"?p.text:null)).filter(Boolean);
+ return `<div class="top"><span class="badge">Stage 1B, warm invitation</span><span class="secs">Typed by hand in ${D.saranya.minutes_to_hand_type["1B"]} min</span></div>
+ <div class="say">Each colored box is a piece Saranya highlighted in her Google Doc. Everything else is her own wording, unchanged.</div>
+ <div class="body"><p>Hey ${fillTpl("{contact_first_name}")},</p>${ps.map(p=>`<p>${fillTpl(p)}</p>`).join("")}<p>Regards,<br>${fillTpl("{signoff}")}</p></div>`}
+function intake(){const p=D.people[G],v=p.inputs;const keys=["officer_name","contact_full_name","contact_email","track","invite_type","program_name","program_timing","program_part","session_type","session_timing","role","time_commitment","topics"];
+ const rows=keys.filter(k=>v[k]).map(k=>`<b>${sw(k)}${esc(cat(k)[0])}</b><span>${esc(v[k])}</span>`).join("");
+ const s=p.survey;
+ return `<div class="top"><span class="badge">What the officer answered</span></div><div class="kv">${rows}</div>
+ <p class="lbl" style="margin-top:8px">What the database stored</p>
+ <table class="db"><tr><th>first_name</th><th>last_name</th><th>email (match key)</th><th>track</th><th>referrer</th></tr>
+ <tr><td>${esc(p.first)}</td><td>${esc(p.last)}</td><td>${esc(p.email)}</td><td>${p.track}</td><td>${esc(p.referrer)}</td></tr></table>
+ <p class="lbl" style="margin-top:8px">What the guest answered later (availability survey)</p>
+ ${s?`<div class="kv">${[["Promo name and title",s.promo_name_title],["Intro meeting times",s.intro_meeting_times],["Session times",s.session_times],["In person or virtual",s.attendance_mode],["Agenda notes",s.agenda_notes],["Needs",s.needs]].filter(x=>x[1]).map(x=>`<b>${x[0]}</b><span>${esc(x[1])}</span>`).join("")}</div>`:`<p class="reason">Not filled in yet. The Stage 6 and Stage 8 emails link the guest to it.</p>`}`}
+function seq(){const p=D.people[G],r=p.stages[S][V];
+ if(r.status==="HOLD")return `<div class="top"><span class="badge HOLD">HOLD</span><span class="reason">Stage ${S} was not drafted</span></div><div class="hold">${esc(r.reason)}</div>`;
+ const rt=p.route||{};const used=new Set();r.annotated.replace(/data-key="([a-z_0-9]+)"/g,(m,k)=>used.add(k));
+ return `<div class="top"><span class="badge">DRAFT</span><span class="reason">Stage ${S}: ${esc(D.saranya.stages[S].name)}</span><span class="secs">by hand ${r.minutes_by_hand} min · here under 1 s</span></div>
+ <div class="hdrs"><b>To</b><span class="blank">left blank on purpose · the reviewer adds ${esc(p.email)}</span><b>CC</b><span>${esc(rt.cc||"")}</span>${rt.bcc&&rt.bcc.length?`<b>BCC</b><span>${esc(rt.bcc)}</span>`:""}<b>Subject</b><span>${r.subject_annotated}</span></div>
+ <div class="body">${r.annotated}</div>
+ <div class="legend">${[...used].filter(k=>D.catalog[k]).map(k=>`<span>${sw(k)} ${esc(cat(k)[0])}</span>`).join("")}${[...used].some(k=>!D.catalog[k])?`<span><span class="sw" style="background:#eceff1;outline:1px dashed #b0b6bb"></span> grammar worked out from the answers</span>`:""}</div>`}
+function trap(){const bad=D.people.find(p=>p.stages&&Object.values(p.stages).every(x=>x[V].status==="HOLD"));let h="";
+ if(bad){const r=Object.values(bad.stages)[0][V];h+=`<div class="top"><span class="badge HOLD">HOLD</span><span class="reason">${esc(bad.name)}, every stage</span></div>
+  <div class="kv"><b>${sw("topics")}What they'd share</b><span>${esc(bad.inputs.topics)}</span></div><div class="hold">${esc(r.reason)}</div>`}
+ (D.intake_holds||[]).forEach(x=>{h+=`<div class="top" style="margin-top:10px"><span class="badge HOLD">HOLD</span><span class="reason">${esc(x.raw["Contact's full name"]||"A contact")}, at intake</span></div>
+  <div class="kv"><b>${sw("officer_name")}Your name</b><span>${esc(x.raw["Your name"]||"")}</span></div><div class="hold">${esc(x.reason)}. The guest is never added to the database, because the code won't guess who is sending.</div>`});
+ return h}
+function inbox(){const L=[["DRAFT_BACKEND = \"gmail\"","# <-- CHANGE: \"gmail\" (demo) or \"outlook\" (SMC)"],["GMAIL_ADDRESS = \""+D.backend.gmail+"\"","# <-- CHANGE: any Gmail inbox"],["OUTLOOK_ACCOUNT = \""+D.backend.outlook+"\"","# <-- CHANGE: SMC's Microsoft 365 account"],["OUTLOOK_SCOPES = [\"Mail.ReadWrite\"]","# drafts only, never Mail.Send"],["LEAVE_TO_BLANK = True","# nobody can send before review"]];
+ return `<pre># smc_sequencer/config.py\n${L.map(([a,b])=>esc(a)+"  <span class=chg>"+esc(b)+"</span>").join("\n")}\n\n# the app password stays out of the code:\n$ setx GMAIL_APP_PASSWORD "••••••••••••••••"</pre>
+ <p class="lbl">Guardrails</p><ul class="g"><li>There is no sending code. Gmail drafts are saved with IMAP, Outlook drafts with Microsoft Graph, which is only allowed to write drafts.</li><li>The To line is left blank, so nobody can send a draft before it's reviewed. The reviewer already has the guest's email from the intake form.</li><li>In the demo, every CC and BCC must end in @example.test, so a mistaken Send reaches no one.</li><li>Links come only from the code (SMC Guest Invitation, availability form), never from a form answer.</li></ul>`}
+function right(){$("right").innerHTML=[oldWay,intake,seq,trap,inbox][cur]()}
+function draw(){$("where").textContent=D.backend.name==="gmail"?"Drafts to "+D.backend.gmail:"Drafts to SMC Outlook";tabs();left();right()}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.closest("[data-key]"),tip=$("tip");if(!t){tip.style.display="none";return}
+ const k=t.dataset.key,c=cat(k),src={officer_intake:"Officer Intake form, "+c[3],officer_event:"Entered by an officer: "+c[3],roster:"From the officer roster",code:"Inserted by the code (approved link only)",auto:"The voice's own opening line for this stage",derived:"Worked out from the answers"}[c[2]]||"";
+ tip.innerHTML=`<b>${esc(c[0])}</b><br>${esc(src)}`;tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px"});
+draw();
+</script></body></html>

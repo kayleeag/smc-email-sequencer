@@ -12,6 +12,7 @@ Built for the University of Washington **Specialty Master's Club (SMC)** by Kayl
 |---|---|
 | **People write, code assembles** | Every sentence comes from a template a person hand-typed (Saranya's 14 stages, timed at 3 to 9 minutes each). The code only fills in the pieces she highlighted. No model writes the body, so the voice can't drift. |
 | **Every word is traceable** | Each variable piece is tied to one of Saranya's highlight colors and to the exact form question that supplied it. The Guest Journey demo shows them in color. |
+| **Nobody can send early** | Drafts are saved with the To line blank. The reviewing officer, who already has the guest's email from the intake form, adds it only after reading the draft. |
 | **Holds instead of guesses** | A missing answer, an officer not on the roster, or an answer containing a link, money or instruction-like text puts the contact on HOLD for a person. It is never copied into an email. |
 | **Any officer's voice** | The Voice Studio lets each officer hand-type their own version of any stage. Stages they skip keep using Saranya's wording. |
 | **Any inbox, by changing marked lines** | `config.py` marks every account-specific line with `# <-- CHANGE`. The public demo writes to a demo Gmail; SMC's live drafts go to Outlook through Microsoft Graph with permission to write drafts but not to send. |
@@ -61,6 +62,8 @@ Open `smc_sequencer/config.py` and change only the lines marked `# <-- CHANGE`.
 
 **Another Gmail account (demo):** set `GMAIL_ADDRESS`, turn on 2-Step Verification for that account, create an app password at myaccount.google.com/apppasswords, and store it outside the code: `setx GMAIL_APP_PASSWORD "abcdabcdabcdabcd"` (Windows) or `export GMAIL_APP_PASSWORD=...` (Mac/Linux). Demo mode refuses any recipient that isn't `@example.test`.
 
+**No mailbox connection allowed:** `python -m smc_sequencer draft 1 --backend eml` writes an unsent `.eml` file to `output/drafts/`. Double-click it to open it in Outlook as a new message and save it to Drafts.
+
 **SMC's Outlook (live):** an SMC admin registers an app in Microsoft Entra ID (allow public client flows, delegated permission **Mail.ReadWrite** only), then set `DRAFT_BACKEND = "outlook"`, `OUTLOOK_ACCOUNT` and `OUTLOOK_CLIENT_ID`, and fill `OFFICER_EMAILS`. The first `draft` run prints a sign-in code for microsoft.com/devicelogin; the token is cached in your home folder, never in the repo.
 
 ## Files
@@ -69,7 +72,7 @@ Open `smc_sequencer/config.py` and change only the lines marked `# <-- CHANGE`.
 |---|---|
 | `smc_sequencer/config.py` | Every account-specific setting, marked `# <-- CHANGE` |
 | `smc_sequencer/templates/saranya.json` | Saranya's 14 hand-typed stages; `{placeholders}` are her highlighted inputs |
-| `smc_sequencer/templates/kaylee.json` | Kaylee's voice (filled in from the Voice Studio) |
+| `smc_sequencer/templates/kaylee.json` | Kaylee's voice: empty until she finishes her hand-typed drafts in the Voice Studio |
 | `smc_sequencer/inputs.py` | The input catalog: color, form question, example and stages for every input |
 | `smc_sequencer/engine.py` | Template + inputs → draft (text, HTML, color-annotated), or HOLD |
 | `smc_sequencer/guard.py` | Holds answers that contain links, emails, money, instructions or hidden characters |

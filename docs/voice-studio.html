@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Studio · SMC Officer Portal</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<div class="top"><div class="in"><a class="brand" href="index.html"><div class="mark">SMC</div><div><b>Specialty Master’s Club</b><span>Officer Portal · University of Washington Foster</span></div></a><nav class="nav"><a href="index.html" class="">Officer Portal</a><a href="intake.html" class="">Invite a Guest</a><a href="voice-studio.html" class="on">Voice Studio</a><a href="demo.html" class="">Guest Journey</a><a href="availability.html" class="">Guest Survey</a></nav></div></div>
+<section class="hero"><div class="in"><div class="kicker">For officers · your own voice</div><h1>Voice Studio</h1>
+<p>Type each stage in your own words, the same way Saranya typed hers. Use the colored buttons wherever the email changes from guest to guest. Any stage you leave empty keeps Saranya’s wording.</p></div></section>
+<style>
+.vs{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+.stagelist{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.sbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer;font:inherit;font-size:14px;text-align:left}
+.sbtn.on{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple) inset}
+.sbtn small{color:var(--muted);font-size:11.5px}.dot{width:9px;height:9px;border-radius:50%;background:#d9d4e3;flex:none}.dot.done{background:var(--ok)}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:10px 2px 2px}
+label.f{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input.t,select.t,textarea.t{width:100%;font:15px/1.5 Aptos,Calibri,"Segoe UI",sans-serif;border:1px solid #cfc8dc;border-radius:9px;padding:9px 11px;background:#fff}
+textarea.t{min-height:260px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:0;border-radius:6px;padding:4px 8px;font:12.5px/1.2 inherit;cursor:pointer}
+.chip.derived{background:#eceff1;outline:1px dashed #b0b6bb}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mailbox{font:15px/1.5 Aptos,Calibri,sans-serif}.mailbox p{margin:0 0 11px}
+.in{border-radius:3px;padding:0 2px}
+.warn{background:#fff4e5;border:1px solid #ffd8a8;border-radius:9px;padding:9px 12px;font-size:13px;color:#8a4b00;margin-top:10px}
+.timer{display:flex;align-items:center;gap:10px;font-size:14px}
+.timer b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--purple)}
+details.saranya summary{cursor:pointer;font-weight:600;color:var(--purple)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+@media(max-width:980px){.vs,.two{grid-template-columns:1fr}.stagelist{position:static}}
+</style>
+<div class="wrap">
+<div class="card" style="margin-bottom:16px"><div class="two" style="align-items:end">
+<div><label class="f" for="who">Whose voice is this?</label><select class="t" id="who"></select></div>
+<div class="timer"><span>Typing time for this stage</span><b id="clock">0:00</b><button class="btn ghost" id="tbtn" type="button">Start timer</button></div>
+</div></div>
+<div class="vs">
+<nav class="stagelist" id="stages"></nav>
+<div>
+<div class="card">
+<details class="saranya" id="sardet"><summary>Saranya’s hand-typed version of this stage</summary><div class="mailbox" id="sar" style="margin-top:12px"></div></details>
+</div>
+<div class="two" style="margin-top:16px">
+<div class="card">
+<h3 id="stitle" style="margin:0"></h3>
+<label class="f" for="subj">Subject line</label><input class="t" id="subj" placeholder="e.g. Quick follow-up - SMC">
+<div id="subjEvWrap"><label class="f" for="subjEv">Subject when it’s a specific event (optional)</label><input class="t" id="subjEv"></div>
+<div class="two"><div><label class="f" for="greet">Greeting</label><select class="t" id="greet"><option>Hello</option><option>Hey</option><option>Hi</option><option>Dear</option></select></div>
+<div><label class="f" for="pleas">Your opening line</label><input class="t" id="pleas" placeholder="e.g. Hope your week is going well!"></div></div>
+<label class="f" for="body">Your email <span class="note">(leave a blank line between paragraphs; your signoff is added for you)</span></label>
+<div class="chips" id="chips"></div>
+<textarea class="t" id="body" spellcheck="true"></textarea>
+<p class="note" id="varhelp">Start a paragraph with <code>[event]</code> to use it only for a specific event, or <code>[general]</code> only for general involvement.</p>
+<div class="bar"><button class="btn ghost" type="button" id="fromSar">Start from Saranya’s wording</button><button class="btn ghost" type="button" id="clear">Clear this stage</button></div>
+</div>
+<div class="card"><div class="note" style="margin-bottom:8px">Preview with a sample guest (inputs shown in Saranya’s highlight colors)</div><div class="mailbox" id="prev"></div><div id="warns"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Save your voice</h3><p>Your typing is kept in this browser as you go. When you’re finished, download the file and put it in <code>smc_sequencer/voices/</code>. Officers whose voice matches it get your wording automatically.</p>
+<div class="bar"><button class="btn" type="button" id="dl">Download my template file</button><button class="btn ghost" type="button" id="copy">Copy as text</button><label class="btn ghost" style="cursor:pointer;font-size:14px">Load a file<input type="file" id="load" accept=".json" hidden></label><span class="note" id="saved"></span></div></div>
+</div></div></div>
+<script src="assets/voice-data.js"></script>
+<script>
+const D=window.SMC_VOICE_DATA,$=s=>document.querySelector(s);
+const OFFICERS=["kaylee","saranya"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const HL={purple:"#B4A7D6",blue:"#c9d3ff",light_yellow:"#FFE599",orange:"#FFCC80",pink:"#EAD1DC",light_blue:"#cfe2f3",red:"#f4cccc",green:"#B6D7A8",dark_blue:"#9fc5e8",link:"#d7f0dd",derived:"#eceff1"};
+let who="kaylee",S="1A",V={},tStart=null,tAcc=0,tick=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+function blank(){return{voice:who,author:"",stages:{},pleasantries:{},minutes_to_hand_type:{}}}
+function load(){V=store.get("smc-voice-"+who)||blank();V.voice=who}
+function save(){const ok=store.set("smc-voice-"+who,V);$("#saved").textContent=ok?"Saved in this browser":"Not saved: this browser blocks storage. Download your file before closing."}
+function stageObj(){return V.stages[S]||null}
+function toText(paras){return (paras||[]).map(p=>typeof p==="string"?p:`[${p.if}] ${p.text}`).join("\n\n")}
+function fromText(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(p=>{const m=p.match(/^\[(event|general)\]\s*/i);return m?{if:m[1].toLowerCase(),text:p.slice(m[0].length)}:p})}
+const color=k=>(D.catalog[k]||["","derived"])[1];
+const val=k=>{if(k.startsWith("link:")){const l=D.links[k.slice(5)];return l?l[0]:"?"}return D.samples[S][k]};
+function fill(t,ov={}){return esc(t).replace(/\{(link:)?([a-z_0-9]+)\}/g,(m,l,k)=>{const key=(l||"")+k,v=(key in ov)?ov[key]:val(key);if(v===undefined)return `<span class="in" style="background:#ffd6d6;outline:1px solid #d93025" title="Unknown input">${m}</span>`;
+ return `<span class="in" style="background:${HL[l?"link":color(k)]}" title="${esc(key)}">${esc(v).replace(/\n/g,"<br>")}</span>`}).replace(/\n/g,"<br>")}
+function render(tpl,greet,pleas,isEvent=true){if(!tpl)return"";const sm=D.samples[S];let ps=(tpl.paragraphs||[]).filter(p=>typeof p==="string"||(p.if==="event")===isEvent).map(p=>typeof p==="string"?p:p.text);
+ const html=[`${esc(greet)} ${fill("{contact_first_name}")},`].concat(ps.map(p=>fill(p,pleas!=null?{pleasantry:pleas}:{})));
+ return html.map(h=>`<p>${h}</p>`).join("")+`<p>Regards,<br><span class="in" style="background:${HL.pink}">${esc(sm.signoff).replace(/\n/g,"<br>")}</span></p>`}
+function stages(){const g=s=>["6","7","8","9","10"].includes(s)?"post":(["11","12"].includes(s)?"dec":"pre");let last="";
+ $("#stages").innerHTML=D.stages.map(s=>{const t=D.saranya.stages[s],done=V.stages[s]&&V.stages[s].paragraphs&&V.stages[s].paragraphs.length;let h="";
+ const grp=g(s);if(grp!==last){h=`<div class="grp">${{pre:"Before the guest says yes",post:"After the guest says yes",dec:"If the guest declines"}[grp]}</div>`;last=grp}
+ return h+`<button class="sbtn ${s===S?"on":""}" onclick="go('${s}')"><span><b>${s}</b> ${esc(t.name)}<br><small>Saranya: ${D.saranya.minutes_to_hand_type[s]} min${V.minutes_to_hand_type[s]?" · you: "+V.minutes_to_hand_type[s]+" min":""}</small></span><span class="dot ${done?"done":""}"></span></button>`}).join("")}
+function chips(){const keys=Object.keys(D.catalog).filter(k=>!["officer_name","contact_full_name","contact_email","track","invite_type","signoff","guest_invitation_link","availability_link"].includes(k));
+ const der=["session_name","session_title","program_short","program_part_plural","program_quarter_clause","role_the","role_it","intro_meeting_others"];
+ $("#chips").innerHTML=keys.map(k=>`<button type="button" class="chip" style="background:${HL[color(k)]}" title="${esc(D.catalog[k][3])}" onclick="ins('{${k}}')">${esc(D.catalog[k][0])}</button>`).join("")
+  +der.map(k=>`<button type="button" class="chip derived" title="${esc(D.derived[k])}" onclick="ins('{${k}}')">${k.replace(/_/g," ")}</button>`).join("")
+  +`<button type="button" class="chip" style="background:${HL.link}" onclick="ins('{link:guest_invitation_link}')">SMC Guest Invitation link</button><button type="button" class="chip" style="background:${HL.link}" onclick="ins('{link:availability_link}')">Availability form link</button>`}
+function ins(tok){const b=$("#body"),a=b.selectionStart,e=b.selectionEnd;b.value=b.value.slice(0,a)+tok+b.value.slice(e);b.focus();b.selectionStart=b.selectionEnd=a+tok.length;pull()}
+window.ins=ins;
+function push(){const o=stageObj(),t=D.saranya.stages[S];$("#stitle").textContent=`Stage ${S} · ${t.name}`;
+ $("#subj").value=o?o.subject||"":"";$("#subjEv").value=o?o.subject_event||"":"";$("#subjEvWrap").style.display=["1A","1B"].includes(S)?"":"none";
+ $("#greet").value=o?o.greeting||t.greeting:t.greeting;$("#pleas").value=V.pleasantries[S]||"";$("#body").value=o?toText(o.paragraphs):"";
+ $("#varhelp").style.display=["1B","2B"].includes(S)?"":"none";
+ $("#sar").innerHTML=`<p class="note">Subject: ${fill(t.subject_event||t.subject)}</p>`+render(t,t.greeting,D.saranya.pleasantries[S]||"");preview()}
+function pull(){const paras=fromText($("#body").value);if(!paras.length&&!$("#subj").value){delete V.stages[S]}else{V.stages[S]={name:D.saranya.stages[S].name,subject:$("#subj").value.trim()||D.saranya.stages[S].subject,greeting:$("#greet").value,paragraphs:paras};if($("#subjEv").value.trim())V.stages[S].subject_event=$("#subjEv").value.trim()}
+ if($("#pleas").value.trim())V.pleasantries[S]=$("#pleas").value.trim();else delete V.pleasantries[S];save();preview();stages()}
+function preview(){const o=stageObj(),w=[];if(!o){$("#prev").innerHTML='<p class="note">Nothing typed yet for this stage, so it uses Saranya’s version.</p>';$("#warns").innerHTML="";return}
+ const p=V.pleasantries[S]||D.saranya.pleasantries[S]||"";$("#prev").innerHTML=`<p class="note">Subject: ${fill(o.subject)}</p>`+render(o,o.greeting,p);
+ const txt=$("#body").value;const unknown=[...txt.matchAll(/\{(link:)?([a-z_0-9]+)\}/g)].filter(m=>val((m[1]||"")+m[2])===undefined).map(m=>m[0]);
+ if(unknown.length)w.push("These inputs don’t exist: "+unknown.join(", ")+". Use the colored buttons.");
+ if(/regards|sincerely|best,/i.test(txt))w.push("Leave out the signoff; your roster signoff is added automatically.");
+ const ty=(txt.match(/thank you/gi)||[]).length;if(ty>1)w.push("“Thank you” appears "+ty+" times. Saranya’s rule: thank once, in the last paragraph.");
+ if(["3"].includes(S)&&/\{link:/.test(txt))w.push("Stage 3 (the breakup email) never includes a link.");
+ if(/https?:\/\//.test(txt))w.push("Type links with the link buttons, never as a web address, so only approved links are used.");
+ $("#warns").innerHTML=w.map(x=>`<div class="warn">${esc(x)}</div>`).join("")}
+function go(s){stopT();S=s;push();stages();window.scrollTo({top:document.querySelector(".vs").offsetTop-10,behavior:"smooth"})}
+window.go=go;
+function fmt(ms){const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function stopT(){if(tStart){tAcc+=Date.now()-tStart;tStart=null;clearInterval(tick);V.minutes_to_hand_type[S]=Math.max(1,Math.round(tAcc/60000));save();stages()}tAcc=0;$("#clock").textContent="0:00";$("#tbtn").textContent="Start timer"}
+$("#tbtn").onclick=()=>{if(tStart){const keep=S;stopT();return}tStart=Date.now();$("#tbtn").textContent="Stop timer";tick=setInterval(()=>$("#clock").textContent=fmt(tAcc+Date.now()-tStart),500)};
+["#subj","#subjEv","#greet","#pleas","#body"].forEach(id=>$(id).addEventListener("input",pull));
+$("#fromSar").onclick=()=>{const t=D.saranya.stages[S];if($("#body").value.trim()&&!confirm("Replace what you typed with Saranya’s wording?"))return;$("#body").value=toText(t.paragraphs);$("#subj").value=t.subject;$("#pleas").value=D.saranya.pleasantries[S]||"";pull()};
+$("#clear").onclick=()=>{if(!confirm("Clear this stage?"))return;delete V.stages[S];delete V.pleasantries[S];push();pull()};
+function out(){const o={...V,voice:who,source:"Hand-typed in the SMC Voice Studio, "+new Date().toISOString().slice(0,10)};return JSON.stringify(o,null,2)}
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out()],{type:"application/json"}));a.download=who+".json";a.click()};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(out());$("#saved").textContent="Copied"}catch(e){$("#saved").textContent="Copy blocked by the browser; use Download instead."}};
+$("#load").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);V={...blank(),...o};save();push();stages()}catch(err){alert("That file isn’t a template file.")}})};
+$("#who").innerHTML=OFFICERS.map(o=>`<option value="${o}">${o[0].toUpperCase()+o.slice(1)}</option>`).join("");
+$("#who").onchange=e=>{stopT();who=e.target.value;load();push();stages()};
+load();chips();push();stages();
+</script>
+<footer>Specialty Master’s Club (SMC) · Foster School of Business, University of Washington · Every email is saved as a draft and reviewed by an officer. Nothing is sent automatically.</footer></body></html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+database/*.db
+output/
+.env
+database/officer_emails.csv

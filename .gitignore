@@ -3,3 +3,4 @@ __pycache__/
 database/*.db
 output/
 .env
+database/officer_emails.csv

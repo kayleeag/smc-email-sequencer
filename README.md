@@ -64,7 +64,7 @@ Open `smc_sequencer/config.py` and change only the lines marked `# <-- CHANGE`.
 
 **No mailbox connection allowed:** `python -m smc_sequencer draft 1 --backend eml` writes an unsent `.eml` file to `output/drafts/`. Double-click it to open it in Outlook as a new message and save it to Drafts.
 
-**SMC's Outlook (live):** an SMC admin registers an app in Microsoft Entra ID (allow public client flows, delegated permission **Mail.ReadWrite** only), then set `DRAFT_BACKEND = "outlook"`, `OUTLOOK_ACCOUNT` and `OUTLOOK_CLIENT_ID`, and fill `OFFICER_EMAILS`. The first `draft` run prints a sign-in code for microsoft.com/devicelogin; the token is cached in your home folder, never in the repo.
+**SMC's Outlook (live):** an SMC admin registers an app in Microsoft Entra ID (allow public client flows, delegated permission **Mail.ReadWrite** only), then set `DRAFT_BACKEND = "outlook"`, `OUTLOOK_ACCOUNT` and `OUTLOOK_CLIENT_ID`, and save the officer list as `database/officer_emails.csv` (columns `Name`, `UW Email`; ignored by git, so addresses never reach GitHub). The first `draft` run prints a sign-in code for microsoft.com/devicelogin; the token is cached in your home folder, never in the repo.
 
 ## Files
 

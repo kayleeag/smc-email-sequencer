@@ -45,11 +45,22 @@ OUTLOOK_ACCOUNT = "smc@uw.edu"                                         # <-- CHA
 OUTLOOK_CLIENT_ID = os.environ.get("SMC_OUTLOOK_CLIENT_ID", "")         # <-- CHANGE: app registration client ID
 OUTLOOK_TENANT = "organizations"                                       # <-- CHANGE: tenant ID or domain if required
 OUTLOOK_SCOPES = ["Mail.ReadWrite"]                                    # read/write drafts; deliberately NOT Mail.Send
-# Real officer addresses for CC/BCC in Outlook drafts. Officers missing here get an unreachable
-# @example.test address, so a draft can never reach the wrong person.
-OFFICER_EMAILS: dict[str, str] = {                                     # <-- CHANGE before live use
-    # "Sai Saranya Kannan": "someone@uw.edu",
-}
+# Real officer addresses for CC/BCC in Outlook and .eml drafts. They are NOT stored in this public
+# repo: export the "Committee List for Email Signoff" sheet (columns "Name" and "UW Email") as
+# database/officer_emails.csv on your own computer. That file is ignored by git.
+# Officers missing from it get an unreachable @example.test address.
+OFFICER_EMAILS_FILE = Path(__file__).resolve().parent.parent / "database" / "officer_emails.csv"
+
+
+def _officer_emails() -> dict[str, str]:
+    import csv
+    if not OFFICER_EMAILS_FILE.exists():
+        return {}
+    with open(OFFICER_EMAILS_FILE, newline="", encoding="utf-8-sig") as f:
+        return {r["Name"].strip(): r["UW Email"].strip() for r in csv.DictReader(f) if r.get("UW Email", "").strip()}
+
+
+OFFICER_EMAILS: dict[str, str] = _officer_emails()
 
 # ---------------------------------------------------------------------------
 # 2. LINKS THE CODE INSERTS (the model never types a URL)

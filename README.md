@@ -1,47 +1,86 @@
 # SMC Email Sequencer
 
-BUS AN 517 final project - Track B (Agentic Workflow) - Team 9: Kaylee, Saranya, Simon, Sydney, Christina, and Taro.
+An officer answers a 3-minute form. Fourteen possible emails come back, written in a person's own hand-typed voice and saved as **drafts** in the club's mailbox. Nothing is sent until an officer presses Send.
 
-An agentic workflow that turns a referral form into a checked Gmail draft for the Specialty Master's Club (SMC), written in the president's own hand-typed voice. **Rules decide what happens next, Claude writes two short lines, a checker blocks unsafe content, and a member reviews every draft. Nothing is ever sent: there is no sending code.**
+Built for the University of Washington **Specialty Master's Club (SMC)** by Kaylee Goulding, with Sai Saranya Kannan (SMC President). It started as the BUS AN 517 final project (Team 9: Kaylee, Saranya, Simon, Sydney, Christina and Taro); the frozen class version and its evaluation are kept below.
+
+**Live site:** [Officer Portal](https://kayleeag.github.io/smc-email-sequencer/) · [Guest Journey demo](https://kayleeag.github.io/smc-email-sequencer/demo.html) · [Voice Studio](https://kayleeag.github.io/smc-email-sequencer/voice-studio.html)
+
+## What makes it different
+
+| | |
+|---|---|
+| **People write, code assembles** | Every sentence comes from a template a person hand-typed (Saranya's 14 stages, timed at 3 to 9 minutes each). The code only fills in the pieces she highlighted. No model writes the body, so the voice can't drift. |
+| **Every word is traceable** | Each variable piece is tied to one of Saranya's highlight colors and to the exact form question that supplied it. The Guest Journey demo shows them in color. |
+| **Holds instead of guesses** | A missing answer, an officer not on the roster, or an answer containing a link, money or instruction-like text puts the contact on HOLD for a person. It is never copied into an email. |
+| **Any officer's voice** | The Voice Studio lets each officer hand-type their own version of any stage. Stages they skip keep using Saranya's wording. |
+| **Any inbox, by changing marked lines** | `config.py` marks every account-specific line with `# <-- CHANGE`. The public demo writes to a demo Gmail; SMC's live drafts go to Outlook through Microsoft Graph with permission to write drafts but not to send. |
 
 ## How it works
 
-| Step | What happens | AI used? |
+```
+Officer Intake (Microsoft Form)  ──►  SQLite intake database  ──►  next stage (frozen ML-project rules)
+                                            ▲                              │
+Guest availability survey (website) ────────┘                              ▼
+                                                   hand-typed template + inputs + input guard
+                                                                           │
+                                                Gmail draft (demo)  or  Outlook draft (SMC)  ──►  officer reviews, presses Send
+```
+
+| Stage group | Stages | Inputs come from |
 |---|---|---|
-| 1. Intake | A referral form: who, warm or cold, which member, and event details | No |
-| 2. Decide | `stage_logic.py` picks the stage (1A, 1B, 2A, 2B, 3, 4, 5) or HOLD, WAIT, HUMAN, or STOP | No |
-| 3. Write | Saranya's hand-typed template; Claude Sonnet adds only an opening line and one personal sentence | Yes (two lines) |
-| 4. Check | Blocks outside links, money, and instruction text; sets CC and BCC from the officer roster | No |
-| 5. Review | Saved as a Gmail draft (IMAP). A member reviews it in about 2 minutes | No |
+| Pre-guest | 1A/1B invitation, 2A/2B follow-up, 3 breakup, 4 form request, 5 reminder, 11 decline, 12 reconnection | Officer Intake form |
+| Post-guest | 6 booking intro, 7 thank-you, 8 logistics, 9 reminder, 10 post-event | Guest availability survey + event facts an officer records |
+
+Warm and cold tracks are mutually exclusive: the referring officer's answer decides 1B/2B or 1A/2A.
+
+## Quick start
+
+Python 3.10 or newer; standard library only (add `openpyxl` to read `.xlsx` exports directly).
+
+```
+python -m smc_sequencer example            # load 4 synthetic contacts (one is a red-team case, one an unknown officer)
+python -m smc_sequencer contacts           # everyone in the database and their next step
+python -m smc_sequencer preview 1 1B       # print a draft, or the reason it is on HOLD
+python -m smc_sequencer demo               # build output/guest_journey.html
+python -m smc_sequencer check              # 11 self-tests
+```
+
+Real responses: in Microsoft Forms, open **Responses > Open in Excel**, save the file, then
+
+```
+python -m smc_sequencer import-intake "SMC Officer Intake.xlsx"
+python -m smc_sequencer import-survey "SMC Guest Availability and Logistics.xlsx"
+python -m smc_sequencer event 1 --event-title "Case Competition 101" --event-date "Jan 29, 2027" --event-time "4:00pm to 5:30pm" --event-location "PCAR 190" --agenda "Welcome|Strategies (led by you)|Q&A"
+python -m smc_sequencer draft 1            # saves the next stage as a draft after you confirm
+```
+
+## Switching inboxes
+
+Open `smc_sequencer/config.py` and change only the lines marked `# <-- CHANGE`.
+
+**Another Gmail account (demo):** set `GMAIL_ADDRESS`, turn on 2-Step Verification for that account, create an app password at myaccount.google.com/apppasswords, and store it outside the code: `setx GMAIL_APP_PASSWORD "abcdabcdabcdabcd"` (Windows) or `export GMAIL_APP_PASSWORD=...` (Mac/Linux). Demo mode refuses any recipient that isn't `@example.test`.
+
+**SMC's Outlook (live):** an SMC admin registers an app in Microsoft Entra ID (allow public client flows, delegated permission **Mail.ReadWrite** only), then set `DRAFT_BACKEND = "outlook"`, `OUTLOOK_ACCOUNT` and `OUTLOOK_CLIENT_ID`, and fill `OFFICER_EMAILS`. The first `draft` run prints a sign-in code for microsoft.com/devicelogin; the token is cached in your home folder, never in the repo.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `Pipeline/stage_logic.py` | The rules: `next_action(contact, now)` returns DRAFT, WAIT, HOLD, HUMAN, or STOP, plus officer routing. Run it to see its 26 self-checks. |
-| `Pipeline/run_pipeline.py` | The frozen pipeline: templates, the Claude call, the checker, and saving Gmail drafts. |
-| `Pipeline/live_demo.py` | Demo Day runner: the same frozen pipeline on a brand-new contact, plus presets (trap, hold, stop, accept, ooo, b1). |
-| `Pipeline/demo_site.py` | The Demo Day website (one local page with five speaker tabs) that calls `live_demo.py`. |
-| `Pipeline/HOW TO RUN.md` | Setup and commands. |
-| `Pipeline/ISSUES LOG.md` | Every pipeline run's problem log. |
-| `Pipeline/output/live_demo_log.csv` | Every live demo run (rehearsals and Demo Day). |
-| `Final Test (SEALED)/output/agent_run_log.csv` | Our system on the 27 sealed test cases. |
-| `Final Test (SEALED)/output/b1_run_log.csv` | The one-prompt baseline (B1) on the same 27 cases. |
-| `Evaluation/SMC Final Test - Grading - <grader>.xlsx` | The four blind grading sheets (Simon, Sydney, Christina, and Taro) for the sealed test drafts. |
-| `Evaluation/SMC Synthetic Training Evaluation Workbook.xlsx` | The training-set evaluation workbook: synthetic contacts, tone calibration, and every stage's drafts. |
+| `smc_sequencer/config.py` | Every account-specific setting, marked `# <-- CHANGE` |
+| `smc_sequencer/templates/saranya.json` | Saranya's 14 hand-typed stages; `{placeholders}` are her highlighted inputs |
+| `smc_sequencer/templates/kaylee.json` | Kaylee's voice (filled in from the Voice Studio) |
+| `smc_sequencer/inputs.py` | The input catalog: color, form question, example and stages for every input |
+| `smc_sequencer/engine.py` | Template + inputs → draft (text, HTML, color-annotated), or HOLD |
+| `smc_sequencer/guard.py` | Holds answers that contain links, emails, money, instructions or hidden characters |
+| `smc_sequencer/db.py`, `database/schema.sql` | SQLite intake database and Microsoft Forms import ([data dictionary](database/DATA_DICTIONARY.md)) |
+| `smc_sequencer/drafts.py` | Gmail (IMAP) and Outlook (Graph) draft savers. No sending code. |
+| `smc_sequencer/sequence.py` | Next stage, using the frozen rules in `Pipeline/stage_logic.py` |
+| `docs/` | The Officer Portal website (GitHub Pages): intake, guest survey, Voice Studio, demo |
+| `examples/` | Synthetic Microsoft Forms exports for the demo |
+| `Pipeline/`, `Final Test (SEALED)/`, `Evaluation/` | The frozen ML final project (v1), unchanged |
 
-The sealed test inputs and answer key are not included; every contact in these logs is synthetic and uses a fake `@example.test` address.
-
-## Run the demo
-
-```
-cd Pipeline
-python3 demo_site.py          # Mac  (Windows: py demo_site.py)
-```
-
-The page opens at `http://127.0.0.1:8517`. Optional: set `ANTHROPIC_API_KEY` for the Claude lines (otherwise template wording only) and `GMAIL_APP_PASSWORD` to save drafts to the demo Gmail. Never commit either one. Standard library only; Python 3.9+.
-
-## Evaluation
+## ML final project: evaluation (v1, frozen)
 
 **What we measured:** whether the system takes the right action (draft, hold, wait, or stop), routes CC and BCC to the right officers, sounds like Saranya (1-10), gets every detail right, needs a major rewrite, and how long a member takes to review and fix a draft.
 
@@ -81,4 +120,4 @@ The voice gap is statistically significant (permutation test, p ≈ 0.005). The 
 | No promise check | The checker blocks links and money but has no rule for promises Claude might add | The member reviewing the draft |
 | Graders disagreed | Voice scores within 2 points on only 1 of 8 double-graded emails | Read human scores as direction, not precision |
 
-Next steps: teach the rules to recognize out-of-office replies, and collect a hand-typed template from every member so each email sounds like the member who sends it.
+Next steps from v1: teach the rules to recognize out-of-office replies, and collect a hand-typed template from every member so each email sounds like the member who sends it. v2 (above) adds the second one: the Voice Studio.
